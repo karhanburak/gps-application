@@ -1,7 +1,7 @@
 const markersRouter = require('express').Router()
 const Marker = require('../models/marker')
 
-// get test data
+// Get test data
 markersRouter.get('/test', async (request, response) => {
     response.status(200).json({test: 'test successful'})
 })
