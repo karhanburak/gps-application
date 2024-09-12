@@ -1,10 +1,9 @@
 import PropTypes from "prop-types"
 import { Button } from "@mui/material"
-import { useContext } from "react"
-import { MainContext } from "../context/MainProvider"
+import { useMain } from "../context/MainProvider"
 
 const MarkerList = ({ markers, removeMarker }) => {
-  const { handleItemClick } = useContext(MainContext)
+  const { handleItemClick } = useMain()
 
   return (
     <div className="markers-container">
