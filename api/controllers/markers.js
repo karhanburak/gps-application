@@ -16,7 +16,7 @@ markersRouter.get('/', async (request, response, next) => {
     }
 })
 
-// post a new marker
+// Post a new marker
 markersRouter.post('/', async (request, response, next) => {
     const body = request.body  // get the body from the request
 
@@ -35,7 +35,7 @@ markersRouter.post('/', async (request, response, next) => {
     }
 })
 
-// remove a marker
+// Pemove a marker
 markersRouter.delete('/:id', async (request, response, next) => {
     try {
         await Marker.findByIdAndDelete(request.params.id)
