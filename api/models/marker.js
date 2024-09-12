@@ -11,7 +11,7 @@ const markerSchema = new mongoose.Schema({
     },
     datetime: {
         type: Date,
-        default: Date.now  // default value is the current timestamp
+        default: Date.now  // Default value is the current timestamp
     }
 })
 
