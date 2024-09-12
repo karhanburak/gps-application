@@ -4,7 +4,7 @@ import { useTheme } from './context/ThemeProvider';
 import markerService from './services/services'
 import MarkerList from './components/MarkerList';
 import L from 'leaflet'
-import { MapContainer, Marker, TileLayer, useMapEvents } from 'react-leaflet'
+import { MapContainer, Marker, TileLayer } from 'react-leaflet'
 import { Button } from '@mui/material'
 import { message } from 'antd'
 import 'leaflet/dist/leaflet.css'
@@ -23,7 +23,7 @@ L.Marker.prototype.options.icon = DefaultIcon
 
 const App = () => {
   const [markers, setMarkers] = useState([])
-  const { center, setCenter, downloadJSON } = useMain()
+  const { center, setCenter, downloadJSON, SetViewOnMove } = useMain()
   const { theme } = useTheme()
 
   useEffect(() => {
@@ -34,17 +34,6 @@ const App = () => {
         console.log('markers are fetched from the db');
       })
   }, [])
-
-  // Event handler for moving the map
-  const SetViewOnMove = () => {
-    const map = useMapEvents({
-      move: () => {
-        const newCenter = map.getCenter();
-        setCenter({ lat: newCenter.lat, lng: newCenter.lng });
-      },
-    })
-    return null
-  }
 
   // event handler for clicking the save button
   const handleSave = () => {
