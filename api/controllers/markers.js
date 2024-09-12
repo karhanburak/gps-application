@@ -6,7 +6,7 @@ markersRouter.get('/test', async (request, response) => {
     response.status(200).json({test: 'test successful'})
 })
 
-// get all data
+// Get all data
 markersRouter.get('/', async (request, response, next) => {
     try {
         const markers = await Marker.find({})
