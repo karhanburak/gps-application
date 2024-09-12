@@ -1,4 +1,5 @@
 import { createContext, useContext, useState } from "react"
+import { useMapEvents } from 'react-leaflet'
 import { saveAs } from 'file-saver'
 import PropTypes from 'prop-types'
 
@@ -14,6 +15,17 @@ export const MainProvider = ({children}) => {
         saveAs(blob, 'markers.json')
     }
 
+    // Event handler for moving the map
+    const SetViewOnMove = () => {
+        const map = useMapEvents({
+            move: () => {
+                const newCenter = map.getCenter()
+                setCenter({ lat: newCenter.lat, lng: newCenter.lng })
+            }
+        })
+        return null
+    }
+
     // sets the location to the setCenter
     const handleItemClick = (item) => {
         setCenter({ lat: item.lat, lng: item.lng })
@@ -23,7 +35,8 @@ export const MainProvider = ({children}) => {
         center,
         setCenter,
         downloadJSON,
-        handleItemClick 
+        handleItemClick,
+        SetViewOnMove,
      }
 
     return (
